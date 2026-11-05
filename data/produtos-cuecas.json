@@ -451,9 +451,9 @@
    "cores": [
     {
      "cod": "0908",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/cuecas/00436-088/0908.jpg"
@@ -698,9 +698,9 @@
     },
     {
      "cod": "0905",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/cuecas/00784-088/0905.jpg"
@@ -723,9 +723,9 @@
     },
     {
      "cod": "0920",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/cuecas/00784-088/0920.jpg"
@@ -1017,10 +1017,10 @@
     },
     {
      "cod": "0960",
-     "nome": "Sortida · Preta / Bege",
+     "nome": "Sortida · Preta / Branca",
      "composicao": [
       "Preta",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/cuecas/00523-088/0960.jpg"
     }
@@ -1376,9 +1376,9 @@
    "cores": [
     {
      "cod": "0901",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/cuecas/00515-089/0901.jpg"
@@ -1458,9 +1458,9 @@
    "cores": [
     {
      "cod": "0900",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/cuecas/77284-088/0900.jpg"
     },
@@ -1474,18 +1474,18 @@
     },
     {
      "cod": "0920",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/cuecas/77284-088/0920.jpg"
     },
     {
      "cod": "0930",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/cuecas/77284-088/0930.jpg"
@@ -1632,9 +1632,9 @@
    "cores": [
     {
      "cod": "0904",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/cuecas/36004-900/0904.jpg"
     }

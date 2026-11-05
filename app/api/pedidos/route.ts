@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { ehAdmin } from "@/lib/admin-emails";
 import { cnpjValido, limparCnpj, telefoneValido } from "@/lib/documentos";
+import { ordenarItensPedido } from "@/lib/ordem-itens";
 import { Resend } from "resend";
 
 export const dynamic = "force-dynamic";
@@ -114,6 +115,8 @@ export async function POST(req: Request) {
   if (!Array.isArray(payload?.itens) || payload.itens.length === 0 || payload.itens.length > 300) {
     return NextResponse.json({ erro: "Carrinho vazio" }, { status: 400 });
   }
+  // mesma referência junta (código → tamanho → cor): é assim que o Leonardo digita na Lupo
+  payload.itens = ordenarItensPedido(payload.itens);
 
   // 0) quem está logado grava no próprio nome; quem não está, vai pelo pedido sem conta
   const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || null;

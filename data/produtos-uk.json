@@ -184,19 +184,19 @@
    "cores": [
     {
      "cod": "0901",
-     "nome": "Sortida · Preta / Bege",
+     "nome": "Sortida · Preta / Branca",
      "composicao": [
       "Preta",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/00141-088/0901.jpg"
     },
     {
      "cod": "0980",
-     "nome": "Sortida · Preta / Bege",
+     "nome": "Sortida · Preta / Branca",
      "composicao": [
       "Preta",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/00141-088/0980.jpg"
     }
@@ -232,9 +232,9 @@
    "cores": [
     {
      "cod": "0900",
-     "nome": "Sortida · Bege / Azul / Preta",
+     "nome": "Sortida · Branca / Azul / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Azul",
       "Preta"
      ],
@@ -242,10 +242,10 @@
     },
     {
      "cod": "0990",
-     "nome": "Sortida · Azul / Bege / Marinho",
+     "nome": "Sortida · Azul / Branca / Marinho",
      "composicao": [
       "Azul",
-      "Bege",
+      "Branca",
       "Marinho"
      ],
      "img": "/produtos/uk/00140-089/0990.jpg"
@@ -442,62 +442,62 @@
    "cores": [
     {
      "cod": "0954",
-     "nome": "Sortida · Bege / Rosa",
+     "nome": "Sortida · Branca / Rosa",
      "composicao": [
-      "Bege",
+      "Branca",
       "Rosa"
      ],
      "img": "/produtos/uk/18100-089/0954.jpg"
     },
     {
      "cod": "0955",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18100-089/0955.jpg"
     },
     {
      "cod": "0956",
-     "nome": "Sortida · Vermelha / Bege",
+     "nome": "Sortida · Vermelha / Branca",
      "composicao": [
       "Vermelha",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18100-089/0956.jpg"
     },
     {
      "cod": "0957",
-     "nome": "Sortida · Bege / Rosa",
+     "nome": "Sortida · Branca / Rosa",
      "composicao": [
-      "Bege",
+      "Branca",
       "Rosa"
      ],
      "img": "/produtos/uk/18100-089/0957.jpg"
     },
     {
      "cod": "0958",
-     "nome": "Sortida · Preta / Bege",
+     "nome": "Sortida · Preta / Branca",
      "composicao": [
       "Preta",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18100-089/0958.jpg"
     },
     {
      "cod": "0959",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18100-089/0959.jpg"
     },
     {
      "cod": "0960",
-     "nome": "Sortida · Vermelha / Bege",
+     "nome": "Sortida · Vermelha / Branca",
      "composicao": [
       "Vermelha",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18100-089/0960.jpg"
     }
@@ -521,10 +521,10 @@
     },
     {
      "cod": "0915",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "img": "/produtos/uk/18107-088/0915.jpg",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ]
     }
@@ -540,35 +540,35 @@
    "cores": [
     {
      "cod": "0905",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/uk/18110-089/0905.jpg"
     },
     {
      "cod": "0906",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18110-089/0906.jpg"
     },
     {
      "cod": "0907",
-     "nome": "Sortida · Bege / Amarela",
+     "nome": "Sortida · Branca / Amarela",
      "composicao": [
-      "Bege",
+      "Branca",
       "Amarela"
      ],
      "img": "/produtos/uk/18110-089/0907.jpg"
     },
     {
      "cod": "0908",
-     "nome": "Sortida · Bege / Preta",
+     "nome": "Sortida · Branca / Preta",
      "composicao": [
-      "Bege",
+      "Branca",
       "Preta"
      ],
      "img": "/produtos/uk/18110-089/0908.jpg"
@@ -594,57 +594,57 @@
    "cores": [
     {
      "cod": "0900",
-     "nome": "Sortida · Bege / Cinza",
+     "nome": "Sortida · Branca / Cinza",
      "composicao": [
-      "Bege",
+      "Branca",
       "Cinza"
      ],
      "img": "/produtos/uk/18101-089/0900.jpg"
     },
     {
      "cod": "0901",
-     "nome": "Sortida · Bege / Cinza",
+     "nome": "Sortida · Branca / Cinza",
      "composicao": [
-      "Bege",
+      "Branca",
       "Cinza"
      ],
      "img": "/produtos/uk/18101-089/0901.jpg"
     },
     {
      "cod": "0902",
-     "nome": "Sortida · Preta / Cinza / Bege",
+     "nome": "Sortida · Preta / Cinza / Branca",
      "composicao": [
       "Preta",
       "Cinza",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18101-089/0902.jpg"
     },
     {
      "cod": "0903",
-     "nome": "Sortida · Vermelha / Cinza / Bege",
+     "nome": "Sortida · Vermelha / Cinza / Branca",
      "composicao": [
       "Vermelha",
       "Cinza",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18101-089/0903.jpg"
     },
     {
      "cod": "0904",
-     "nome": "Sortida · Cinza / Preta / Bege",
+     "nome": "Sortida · Cinza / Preta / Branca",
      "composicao": [
       "Cinza",
       "Preta",
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18101-089/0904.jpg"
     },
     {
      "cod": "0905",
-     "nome": "Sortida · Bege / Cinza",
+     "nome": "Sortida · Branca / Cinza",
      "composicao": [
-      "Bege",
+      "Branca",
       "Cinza"
      ],
      "img": "/produtos/uk/18101-089/0905.jpg"
@@ -661,9 +661,9 @@
    "cores": [
     {
      "cod": "0900",
-     "nome": "Sortida · Bege / Rosa",
+     "nome": "Sortida · Branca / Rosa",
      "composicao": [
-      "Bege",
+      "Branca",
       "Rosa"
      ],
      "img": "/produtos/uk/18102-089/0900.jpg"
@@ -678,26 +678,26 @@
     },
     {
      "cod": "0902",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18102-089/0902.jpg"
     },
     {
      "cod": "0903",
-     "nome": "Sortida · Bege / Azul",
+     "nome": "Sortida · Branca / Azul",
      "composicao": [
-      "Bege",
+      "Branca",
       "Azul"
      ],
      "img": "/produtos/uk/18102-089/0903.jpg"
     },
     {
      "cod": "0904",
-     "nome": "Sortida · Bege",
+     "nome": "Sortida · Branca",
      "composicao": [
-      "Bege"
+      "Branca"
      ],
      "img": "/produtos/uk/18102-089/0904.jpg"
     }

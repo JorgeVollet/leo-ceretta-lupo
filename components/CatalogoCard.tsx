@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Catalogo, linkPedido } from "@/lib/data";
 import TiltCard from "./TiltCard";
+import { abaDoCatalogo } from "@/lib/abas";
 
 export default function CatalogoCard({ c }: { c: Catalogo }) {
   return (
@@ -12,7 +13,7 @@ export default function CatalogoCard({ c }: { c: Catalogo }) {
           style={{ backgroundImage: c.capa ? `url('${c.capa}')` : undefined }}
         />
         <span className="mono-label absolute left-3 top-3 rounded bg-ink/85 px-2.5 py-1 text-paper backdrop-blur">
-          {c.segmento}
+          {abaDoCatalogo(c)}
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-5">
