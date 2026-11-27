@@ -237,7 +237,7 @@ export default function CarrinhoFlutuante() {
                 {/* validação de grade */}
                 <div className="space-y-2 border-t border-line bg-bone px-5 py-4">
                   {validacoes.map((v) => (
-                    <div key={v.segmento} className="flex items-start gap-2 text-[12px] leading-relaxed">
+                    <div key={v.chave} className="flex items-start gap-2 text-[12px] leading-relaxed">
                       <span className={v.ok ? "text-emerald-600" : "text-amber-600"}>{v.ok ? "✓" : "!"}</span>
                       <span className="text-mute">
                         <strong className="text-ink">{v.segmento}:</strong> {v.totalPecas} peça{v.totalPecas === 1 ? "" : "s"} — {v.descricao}

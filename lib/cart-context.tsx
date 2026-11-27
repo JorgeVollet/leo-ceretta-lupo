@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { validarGrades, type ValidacaoGrade } from "./politica";
+import { validarGrades, type RegraGrade, type ValidacaoGrade } from "./politica";
 
 export type ItemCarrinho = {
   chave: string; // codigo + tamanho + cor — único por combinação escolhida
@@ -16,6 +16,7 @@ export type ItemCarrinho = {
   corCod?: string;   // código da cor escolhida (essencial nos kits sortidos)
   quantidade: number;
   img: string;
+  regra?: RegraGrade; // regra de grade do produto (meia-calça 6, 05530 12, pijama min. 3...)
 };
 
 type CartContextType = {
@@ -96,7 +97,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const totalPecas = useMemo(() => itens.reduce((soma, i) => soma + i.quantidade, 0), [itens]);
 
   const validacoes = useMemo(
-    () => validarGrades(itens.map((i) => ({ segmento: i.segmento, quantidade: i.quantidade }))),
+    () => validarGrades(itens.map((i) => ({ segmento: i.segmento, quantidade: i.quantidade, regra: i.regra }))),
     [itens]
   );
 

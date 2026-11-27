@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Produto } from "@/lib/data";
 import { useCart } from "@/lib/cart-context";
-import { regraDoSegmento } from "@/lib/politica";
+import { regraDoProduto } from "@/lib/politica";
 
 function parseTamanhos(tamanho: string): string[] {
   return tamanho
@@ -30,7 +30,8 @@ export default function ProdutoModal({
   const [tamanho, setTamanho] = useState(tamanhos[0] ?? "");
   // a cor é identificada pelo CÓDIGO (nomes repetem, ex.: várias "Sortida")
   const [corCod, setCorCod] = useState(produto.cores[0]?.cod ?? "");
-  const regra = regraDoSegmento(segmento);
+  // regra do PRODUTO: meia-calça 6, Soquete 05530 12, pijama aberto (min. 3 na referência)...
+  const regra = regraDoProduto({ catalogoSlug, segmento, codigo: produto.codigo, linha: produto.linha });
   const [quantidade, setQuantidade] = useState(regra.multiplo);
   const [adicionado, setAdicionado] = useState(false);
   const [fotoAmpliada, setFotoAmpliada] = useState(false);
@@ -98,6 +99,7 @@ export default function ProdutoModal({
         corCod: linha.corCod,
         quantidade: linha.quantidade,
         img: linha.img,
+        regra,
       });
     });
     setAdicionado(true);
@@ -254,9 +256,19 @@ export default function ProdutoModal({
               </button>
             </div>
             <p className="mt-2 text-[12px] leading-relaxed text-mute">
-              Política do segmento: <strong className="text-ink">{regra.descricao}</strong>. A quantidade
-              já pula de {regra.multiplo} em {regra.multiplo} peças pra fechar certinho — dá pra combinar
-              tamanhos e cores diferentes desse segmento no carrinho.
+              {regra.multiplo === 1 ? (
+                <>
+                  Política: <strong className="text-ink">{regra.descricao}</strong>.
+                </>
+              ) : (
+                <>
+                  Política: <strong className="text-ink">{regra.descricao}</strong>. A quantidade
+                  já pula de {regra.multiplo} em {regra.multiplo} peças pra fechar certinho
+                  {regra.grupo?.startsWith("ref:")
+                    ? " — dá pra combinar tamanhos e cores dessa referência."
+                    : " — dá pra combinar tamanhos e cores diferentes no carrinho."}
+                </>
+              )}
             </p>
             <button
               type="button"
@@ -275,6 +287,12 @@ export default function ProdutoModal({
                   {totalGrade} peça{totalGrade === 1 ? "" : "s"}
                 </span>
               </div>
+              {regra.minimo && totalGrade < regra.minimo && (
+                <p className="mb-2 text-[12px] text-amber-700">
+                  Faltam {regra.minimo - totalGrade} peça{regra.minimo - totalGrade === 1 ? "" : "s"} pra
+                  fechar o mínimo de {regra.minimo} nesta referência.
+                </p>
+              )}
               <ul className="divide-y divide-line overflow-hidden rounded border border-line">
                 {linhasGrade.map((linha, i) => (
                   <li

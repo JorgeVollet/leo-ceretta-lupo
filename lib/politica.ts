@@ -6,8 +6,11 @@
 // R$ (não há preço extraído dos catálogos ainda) — só a contagem de peças por grade.
 
 export type RegraGrade = {
-  multiplo: number;
+  multiplo: number;   // passo do + / − e múltiplo que o grupo tem que fechar (1 = grade aberta)
   descricao: string;
+  minimo?: number;    // mínimo de peças no grupo (pijama: 3 por referência)
+  grupo?: string;     // o que soma junto no carrinho. Sem isso, soma pelo segmento
+  rotulo?: string;    // nome do grupo no aviso do carrinho. Sem isso, o segmento
 };
 
 // Mapeamento pelo campo "segmento" da tabela/arquivo de catálogos.
@@ -27,8 +30,66 @@ export function regraDoSegmento(segmento: string): RegraGrade {
   return REGRAS_POR_SEGMENTO[segmento] ?? REGRA_PADRAO;
 }
 
-export type ValidacaoGrade = {
+// ---------------------------------------------------------------------------
+// Regras por PRODUTO (pedido do Leonardo em 27/11/2026). Ganham da regra do segmento.
+//
+// 1. Meia-calça é múltiplo de 6, não de 3 — a política publicada já dizia isso
+//    ("Meias e meia-calça: múltiplo de 6"), mas a Loba está no segmento Íntimo Feminino
+//    (3) e os Lobinha nos segmentos Kids/Baby (caíam no padrão 3).
+//    Vale pra Lobinha Kids, Lobinha Baby e as linhas de meia da Loba (Opaca, Fina, 3/4).
+//    O resto da Loba (segunda pele, shorts, leggings, calças, terapêutica) segue no 3.
+// 2. Soquete Fina 05530 vai SEMPRE em múltiplo de 12.
+// 3. Pijama: grade aberta, de 1 em 1, mas no mínimo 3 peças por referência
+//    (pode misturar tamanho e cor dentro da referência).
+//
+// A regra vai gravada junto do item no carrinho (ItemCarrinho.regra), porque a "linha"
+// do produto só existe na hora de escolher.
+// ---------------------------------------------------------------------------
+
+const MEIA_CALCA: RegraGrade = {
+  multiplo: 6,
+  descricao: "Meia-calça: grade em múltiplo de 6",
+  grupo: "meia-calca",
+  rotulo: "Meia-calça",
+};
+const CATALOGOS_MEIA_CALCA = new Set(["lobinha-kids", "lobinha-baby"]);
+const LINHAS_MEIA_LOBA = new Set(["Linha Opaca", "Linha Fina", "Linha 3/4"]);
+// referência (sem o sufixo -001) → múltiplo fixo
+const MULTIPLO_POR_REFERENCIA: Record<string, number> = { "05530": 12 };
+
+export function regraDoProduto(p: {
+  catalogoSlug: string;
   segmento: string;
+  codigo: string;
+  linha?: string;
+}): RegraGrade {
+  const referencia = (p.codigo || "").split("-")[0];
+  const fixo = MULTIPLO_POR_REFERENCIA[referencia];
+  if (fixo) {
+    return {
+      multiplo: fixo,
+      descricao: `Esta referência vai sempre em múltiplo de ${fixo}`,
+      grupo: `ref:${referencia}`,
+      rotulo: `Ref. ${p.codigo}`,
+    };
+  }
+  if (p.catalogoSlug === "pijamas" || p.segmento === "Pijamas") {
+    return {
+      multiplo: 1,
+      minimo: 3,
+      descricao: "Grade aberta, de 1 em 1 — mínimo de 3 peças por referência (pode misturar tamanho e cor)",
+      grupo: `ref:${p.codigo}`,
+      rotulo: `Pijama ${p.codigo}`,
+    };
+  }
+  if (CATALOGOS_MEIA_CALCA.has(p.catalogoSlug)) return MEIA_CALCA;
+  if (p.catalogoSlug === "loba" && p.linha && LINHAS_MEIA_LOBA.has(p.linha)) return MEIA_CALCA;
+  return regraDoSegmento(p.segmento);
+}
+
+export type ValidacaoGrade = {
+  chave: string;
+  segmento: string; // rótulo mostrado no carrinho (segmento ou nome do grupo)
   totalPecas: number;
   multiplo: number;
   descricao: string;
@@ -37,28 +98,35 @@ export type ValidacaoGrade = {
 };
 
 /**
- * Recebe uma lista de { segmento, quantidade } (um item por linha do carrinho) e devolve,
- * agrupado por segmento, se a grade fecha no múltiplo exigido pela política comercial.
+ * Recebe os itens do carrinho e devolve, por grupo de grade, se fecha a política.
+ * Item com `regra` (gravada ao escolher o produto) usa ela; item antigo sem `regra`
+ * cai na regra do segmento, como era antes.
  */
 export function validarGrades(
-  itens: { segmento: string; quantidade: number }[]
+  itens: { segmento: string; quantidade: number; regra?: RegraGrade }[]
 ): ValidacaoGrade[] {
-  const totais = new Map<string, number>();
+  const grupos = new Map<string, { regra: RegraGrade; rotulo: string; total: number }>();
   for (const item of itens) {
-    totais.set(item.segmento, (totais.get(item.segmento) ?? 0) + item.quantidade);
+    const regra = item.regra ?? regraDoSegmento(item.segmento);
+    const chave = regra.grupo ?? `seg:${item.segmento}`;
+    const g = grupos.get(chave) ?? { regra, rotulo: regra.rotulo ?? item.segmento, total: 0 };
+    g.total += item.quantidade;
+    grupos.set(chave, g);
   }
 
-  return Array.from(totais.entries()).map(([segmento, totalPecas]) => {
-    const regra = regraDoSegmento(segmento);
-    const resto = totalPecas % regra.multiplo;
-    const ok = resto === 0 && totalPecas > 0;
-    const faltam = resto === 0 ? 0 : regra.multiplo - resto;
+  return Array.from(grupos.entries()).map(([chave, { regra, rotulo, total }]) => {
+    const multiplo = Math.max(1, regra.multiplo);
+    const resto = total % multiplo;
+    const faltaMultiplo = resto === 0 ? 0 : multiplo - resto;
+    const faltaMinimo = Math.max(0, (regra.minimo ?? 0) - total);
+    const faltam = Math.max(faltaMultiplo, faltaMinimo);
     return {
-      segmento,
-      totalPecas,
-      multiplo: regra.multiplo,
+      chave,
+      segmento: rotulo,
+      totalPecas: total,
+      multiplo,
       descricao: regra.descricao,
-      ok,
+      ok: total > 0 && faltam === 0,
       faltam,
     };
   });
