@@ -3,7 +3,7 @@ import { useState } from "react";
 import SectionLabel from "./SectionLabel";
 
 const itens = [
-  { q: "Qual o pedido mínimo?", a: "O pedido mínimo é de R$ 1.000,00. As grades seguem múltiplos: lingerie, modeladores e cuecas em múltiplo de 3 (tamanho e cor); meias e meia-calça em múltiplo de 6; pijamas, blusas e Lupo Sport sortidas, mínimo 3 peças." },
+  { q: "Qual o pedido mínimo?", a: "O pedido mínimo é de R$ 1.000,00. As grades seguem múltiplos: lingerie, modeladores e cuecas em múltiplo de 3 (tamanho e cor); meias e meia-calça em múltiplo de 6; pijamas, blusas e Lupo Sport sortidas, mínimo de 3 peças por referência (pode misturar tamanho e cor)." },
   { q: "Como faço para comprar?", a: "Escolha os catálogos por segmento, veja as linhas e me chame no WhatsApp pra montar o pedido. Eu te passo as condições e cuido de tudo até a entrega." },
   { q: "Quais as formas de pagamento?", a: "Boleto (após análise financeira), cartão ou à vista. As condições especiais são combinadas no atendimento." },
   { q: "Qual o prazo de entrega?", a: "A entrega é feita conforme a disponibilidade do produto, em média 30 dias. Você acompanha o envio pelo rastreio da transportadora (Braspress)." },

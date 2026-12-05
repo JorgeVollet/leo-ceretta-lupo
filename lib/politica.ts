@@ -43,6 +43,9 @@ export function regraDoSegmento(segmento: string): RegraGrade {
 // 2. Soquete Fina 05530 vai SEMPRE em múltiplo de 12.
 // 3. Pijama: grade aberta, de 1 em 1, mas no mínimo 3 peças por referência
 //    (pode misturar tamanho e cor dentro da referência).
+// 4. LSport / fitness (05/12/2026, áudio do Leonardo): igual ao pijama — de 1 em 1,
+//    mínimo 3 por referência. Vale pros 3 catálogos do segmento "Lupo Sport"
+//    (lsport, lsport-atacado e conjuntos).
 //
 // A regra vai gravada junto do item no carrinho (ItemCarrinho.regra), porque a "linha"
 // do produto só existe na hora de escolher.
@@ -64,6 +67,7 @@ const LINHAS_SEIS_LOBA = new Set([
   "Leggings Sem Costura",
 ]);
 const LINHAS_ABERTAS_LOBA = new Set(["Calças Comfy"]);
+const CATALOGOS_LSPORT = new Set(["lsport", "lsport-atacado", "conjuntos"]);
 
 // grade aberta (de 1 em 1) com mínimo de 3 peças na referência
 function abertaMinimo3(codigo: string, rotulo: string): RegraGrade {
@@ -95,6 +99,7 @@ export function regraDoProduto(p: {
     };
   }
   if (p.catalogoSlug === "pijamas" || p.segmento === "Pijamas") return abertaMinimo3(p.codigo, "Pijama");
+  if (CATALOGOS_LSPORT.has(p.catalogoSlug) || p.segmento === "Lupo Sport") return abertaMinimo3(p.codigo, "LSport");
   if (CATALOGOS_MEIA_CALCA.has(p.catalogoSlug)) return MEIA_CALCA;
   if (p.catalogoSlug === "loba" && p.linha) {
     if (LINHAS_SEIS_LOBA.has(p.linha)) return MEIA_CALCA;

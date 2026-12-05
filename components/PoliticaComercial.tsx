@@ -11,7 +11,7 @@ const regras = [
   { t: "Pedido mínimo", d: "R$ 1.000,00" },
   { t: "Lingerie, modeladores e cuecas", d: "Grade em múltiplo de 3 (no tamanho e na cor)" },
   { t: "Meias e meia-calça", d: "Grade em múltiplo de 6" },
-  { t: "Pijamas, blusas e Lupo Sport", d: "Sortida, mínimo de 3 peças" },
+  { t: "Pijamas, blusas e Lupo Sport", d: "Sortida, mínimo de 3 peças por referência (pode misturar tamanho e cor)" },
   { t: "Entrega", d: "Conforme disponibilidade do produto (em média 30 dias)" },
   { t: "Pagamento", d: "Boleto (após análise financeira), cartão ou à vista" },
 ];
